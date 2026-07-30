@@ -19,6 +19,8 @@ RUN pnpm run build:production
 FROM node:20.11-alpine as runner
 WORKDIR /app
 ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 RUN corepack enable
 COPY --from=builder /app/ ./
 USER node
