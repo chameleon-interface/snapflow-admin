@@ -2,11 +2,33 @@
   "name": "snapflow-admin",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.29.3",
   "scripts": {
+    "prepare": "husky",
     "dev": "next dev",
     "build": "next build",
+    "build:production": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint . --max-warnings 0 --no-warn-ignored",
+    "lint:fix": "eslint . --fix",
+    "format:write": "prettier \"**/*.{js,ts,jsx,tsx,css,scss,json,md,yml,yaml}\" --write",
+    "format:check": "prettier \"**/*.{js,ts,jsx,tsx,css,scss,json,md,yml,yaml}\" --check",
+    "stylelint": "stylelint \"**/*.{css,scss,module.css,module.scss}\" --max-warnings 0",
+    "stylelint:fix": "stylelint \"**/*.{css,scss,module.css,module.scss}\" --fix"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "pnpm format:write --",
+      "pnpm lint --"
+    ],
+    "*.{css,scss,module.css,module.scss}": [
+      "pnpm format:write --",
+      "pnpm stylelint:fix --",
+      "pnpm stylelint --"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "pnpm format:write --"
+    ]
   },
   "dependencies": {
     "@apollo/client": "^4.2.8",
@@ -20,8 +42,17 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "9.39.4",
     "eslint-config-next": "16.2.12",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-boundaries": "5.3.1",
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
+    "prettier": "3.8.2",
+    "stylelint": "17.7.0",
+    "stylelint-config-clean-order": "8.0.1",
+    "stylelint-config-css-modules": "4.6.0",
+    "stylelint-config-standard": "40.0.0",
     "typescript": "^5"
   }
 }
